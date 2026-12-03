@@ -57,6 +57,25 @@ O sistema foi desenhado para gerir o ciclo de vida completo de uma refeição, d
 *   **Análise de Gastos e Previsão:** Utilização de `Chart.js` para visualização de tendências e projeção de gastos (*forecast*), permitindo que o RH preveja o impacto financeiro com base no histórico de consumo do departamento.
 *   **Relatórios Executivos:** Exportação de relatórios completos em formato **CSV** para planilhas e **PDF** (via `xhtml2pdf`) com layout profissional para impressão e auditoria.
 
+## 🧩 O que o sistema faz
+
+| Módulo | Na prática |
+|---|---|
+| 🖥️ **Terminal** | Colaborador se identifica por matrícula e senha ou crachá; o terminal só abre no computador ativado |
+| 🎫 **Ticket impresso** | Ticket na impressora térmica (ESC/POS), por um agente pequeno que funciona mesmo com o sistema na nuvem |
+| 🍳 **Refeições e preços** | Café, almoço, lanche, jantar ou ceia, cada um com horário; valor fixo ou por quilo, com o preço de cada dia guardado |
+| 🚫 **Regras automáticas** | Fora do horário, sem liberação, cadastro inativo ou refeição repetida: o terminal recusa e explica o motivo |
+| ✅ **Liberações** | Por refeição, dias da semana e período, para uma pessoa ou um grupo inteiro |
+| 📝 **Lançamento avulso** | Para visitantes e prestadores, marcado com o nome de quem lançou |
+| 💰 **Fechamento** | Total por departamento, centro de custo e tipo de refeição, por mês ou quinzena, em PDF ou planilha |
+| 📊 **Painel** | Refeições por dia e tipo, movimento por horário para dimensionar a cozinha e custo por setor |
+| 👥 **Colaboradores** | Cadastro com matrícula, departamento e cargo, ou importação da planilha do RH de uma vez |
+
+**Perfis:** colaborador (só usa o terminal), gestor (libera o próprio departamento), auditor (consulta tudo sem alterar) e administrador.
+**Segurança:** bloqueio após senhas erradas, senhas criptografadas e histórico de lançamentos. Licença acompanhada pela **[Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas)**.
+
+---
+
 ## 🛠️ Stack Tecnológica
 
 * **Backend:** Python
