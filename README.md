@@ -13,6 +13,12 @@
 
 ---
 
+## 🏆 Case de sucesso · TV Atalaia
+
+O Nexora Refeitório nasceu dentro da **TV Atalaia** (Aracaju/SE), onde substituiu os **vales de papel** do refeitório: o colaborador se identifica no terminal pela matrícula, a refeição é liberada conforme as regras do RH e o consumo de cada setor sai pronto em relatório. A versão vendida hoje foi refeita sem nenhum dado da emissora e com a marca de cada cliente.
+
+---
+
 ## 🎯 O Desafio de Negócio
 
 Empresas com refeitórios internos (cantinas) perdem muito dinheiro e tempo com controles manuais (vales de papel ou planilhas) para gerenciar o consumo de refeições dos funcionários. O problema de negócio era criar um sistema ágil que servisse como um PDV (Ponto de Venda) para o operador do refeitório, ao mesmo tempo que atuasse como um sistema de auditoria financeira, debitando corretamente o consumo de cada colaborador no seu respectivo Centro de Custo (Departamento).
