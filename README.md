@@ -13,49 +13,27 @@
 
 ---
 
+## 📸 Telas
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_terminal.jpg" alt="Terminal do refeitório: o ticket sobe na tela e sai na impressora" width="100%"><br><sub>Terminal do refeitório: o ticket sobe na tela e sai na impressora</sub></td><td width="50%" valign="top"><img src="docs/telas/refeitorio_painel.jpg" alt="Painel com refeições por dia, horários de pico, custo por setor e quem mais usou" width="100%"><br><sub>Painel com refeições por dia, horários de pico, custo por setor e quem mais usou</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_liberacoes.jpg" alt="Liberações por refeição, dias da semana e período, com renovação em um clique" width="100%"><br><sub>Liberações por refeição, dias da semana e período, com renovação em um clique</sub></td><td width="50%" valign="top"><img src="docs/telas/refeitorio_fechamento.jpg" alt="Fechamento por departamento e centro de custo, pronto para imprimir ou salvar em PDF" width="100%"><br><sub>Fechamento por departamento e centro de custo, pronto para imprimir ou salvar em PDF</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_previsao.jpg" alt="Gasto do mês com previsão até o último dia e movimento por horário" width="100%"><br><sub>Gasto do mês com previsão até o último dia e movimento por horário</sub></td></tr>
+</table>
+
+---
+
 ## 🏆 Case de sucesso · TV Atalaia
 
 O Nexora Refeitório nasceu dentro da **TV Atalaia** (Aracaju/SE), onde substituiu os **vales de papel** do refeitório: o colaborador se identifica no terminal pela matrícula, a refeição é liberada conforme as regras do RH e o consumo de cada setor sai pronto em relatório. A versão vendida hoje foi refeita sem nenhum dado da emissora e com a marca de cada cliente.
 
 ---
 
-## 🎯 O Desafio de Negócio
+## 🎯 O problema
 
-Empresas com refeitórios internos (cantinas) perdem muito dinheiro e tempo com controles manuais (vales de papel ou planilhas) para gerenciar o consumo de refeições dos funcionários. O problema de negócio era criar um sistema ágil que servisse como um PDV (Ponto de Venda) para o operador do refeitório, ao mesmo tempo que atuasse como um sistema de auditoria financeira, debitando corretamente o consumo de cada colaborador no seu respectivo Centro de Custo (Departamento).
-
-O sistema precisava ser à prova de fraudes, ter fechamento de caixa diário e gerar relatórios precisos para o RH e o setor financeiro no fechamento da folha de pagamento.
+Refeitórios dentro de empresas perdem dinheiro e tempo com vales de papel e planilhas para controlar quem comeu, o quê e por conta de qual setor. O **Nexora Refeitório** funciona como o caixa do refeitório e, ao mesmo tempo, como o controle financeiro do RH: cada refeição é liberada, servida e cobrada do setor certo, com o fechamento pronto.
 
 ---
-
-## 🧠 Arquitetura e Padrões de Projeto (Design Patterns)
-
-O grande diferencial deste projeto não é apenas o que ele faz, mas *como* foi construído. O sistema foge do padrão amador de acoplar rotas diretamente ao banco de dados, utilizando uma **Arquitetura em Camadas (Layered Architecture)**:
-
-## ⚙️ Funcionalidades Detalhadas
-
-O sistema foi desenhado para gerir o ciclo de vida completo de uma refeição, desde a autorização de consumo até a conciliação financeira:
-
-### 1. Módulo de Controle de Acesso e Segurança (RBAC)
-*   **Autenticação Centralizada:** Controle de login via matrícula e senha, com verificação de integridade no backend.
-*   **Gestão de Perfis:** Implementação de níveis de acesso (Admin, Auditor, Gestor, Operador) garantindo que as permissões de exclusão de dados e extração de relatórios sensíveis sejam restritas aos cargos administrativos.
-
-### 2. Gestão Dinâmica de Usuários e Departamentos
-*   **Hierarquia Organizacional:** Cadastro e gestão de departamentos/centros de custo, permitindo a vinculação de colaboradores e a correta alocação de despesas.
-*   **Status de Atividade:** Controle de status (`Ativo`/`Inativo`) para garantir que apenas colaboradores vinculados à folha vigente possam consumir refeições.
-*   **Filtros Avançados:** Busca por matrícula, nome ou departamento com paginação integrada (`usuarios.items`), otimizando a performance do banco de dados ao lidar com grandes volumes de registros.
-
-### 3. Ponto de Venda (PDV) e Terminal de Liberação
-*   **Terminal de Caixa:** Interface dedicada para operação rápida no refeitório, validando a matrícula e senha do colaborador em tempo real para liberação da refeição (Café da Manhã ou Almoço).
-*   **Input de Pesagem:** Módulo integrado ao terminal que permite a entrada de peso (kg), permitindo que o sistema calcule valores variáveis se necessário.
-
-### 4. Agendamento e Liberação de Refeições
-*   **Regras de Negócio de Consumo:** Interface para liberação recorrente ou pontual, onde gestores definem janelas de datas, dias da semana específicos (ex: apenas dias úteis) e tipos de refeição permitidas por colaborador.
-*   **Seleção em Lote:** Funcionalidade de seleção massiva de colaboradores para liberação de refeições, agilizando o trabalho administrativo.
-
-### 5. Dashboards e Inteligência de Dados
-*   **Monitoramento em Tempo Real:** Dashboard central que exibe o consumo atualizado de refeições (Café vs. Almoço) e a despesa acumulada.
-*   **Análise de Gastos e Previsão:** Utilização de `Chart.js` para visualização de tendências e projeção de gastos (*forecast*), permitindo que o RH preveja o impacto financeiro com base no histórico de consumo do departamento.
-*   **Relatórios Executivos:** Exportação de relatórios completos em formato **CSV** para planilhas e **PDF** (via `xhtml2pdf`) com layout profissional para impressão e auditoria.
 
 ## 🧩 O que o sistema faz
 
@@ -76,15 +54,15 @@ O sistema foi desenhado para gerir o ciclo de vida completo de uma refeição, d
 
 ---
 
-## 🛠️ Stack Tecnológica
+## 🛠️ Stack
 
-* **Backend:** Python
-* **Arquitetura:** REST API, Repository Pattern, Service Layer Pattern.
-* **Frontend Web:** Renderização Server-Side integrada com Vanilla JavaScript (`dashboard.js`, `caixa.js`, `liberacoes-form.js`) para reatividade no Ponto de Venda sem necessidade de *reload* da página.
-* **Design & UI:** CSS3 modularizado (`liberacoes.css`, `relatorios.css`, `style.css`), desenhado para terminais de operação rápida (foco em usabilidade e redução de cliques).
+`Python` • `Flask` • `Flask-SQLAlchemy` • `Flask-Migrate (Alembic)` • `Flask-Login` • `MySQL` (ou SQLite para testar) • `itsdangerous` (terminal autorizado) • `ESC/POS` (agente de impressão) • `cryptography (Ed25519)` • `Chart.js` • `Gunicorn` (Linux) • `Waitress` (Windows) • `Pytest`
 
 ---
-*Este documento reflete a arquitetura de uma aplicação B2B real. Para discussões técnicas sobre a implementação do Padrão Repositório em Python, modelagem relacional de transações financeiras ou desenvolvimento da API, eu estou à disposição.*
+
+## ✅ Qualidade
+
+**174 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios, e os fluxos completos são testados do começo ao fim.
 
 ---
 
