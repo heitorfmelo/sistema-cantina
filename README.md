@@ -62,7 +62,13 @@ Refeitórios dentro de empresas perdem dinheiro e tempo com vales de papel e pla
 
 ## ✅ Qualidade
 
-**174 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios, e os fluxos completos são testados do começo ao fim.
+**181 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios, e os fluxos completos são testados do começo ao fim.
+
+### 🆕 Novidades (dezembro de 2026)
+
+- Excluir colaborador agora é excluir de verdade: quem não tem refeições é apagado; quem tem some das listas, perde o acesso, libera a matrícula e aparece como "(excluído)" no fechamento.
+- Teste de carga com 640 pessoas e 120 mil refeições: o fechamento do mês caiu de 0,64 s para 0,06 s.
+- Alerta de tela lenta: se alguma tela demorar, o responsável é avisado antes de o cliente reclamar.
 
 ---
 
