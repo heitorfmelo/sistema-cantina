@@ -2,10 +2,11 @@
 
 # 🍽️ Nexora Refeitório · Gestão de Refeitório Corporativo
 
-![Status](https://img.shields.io/badge/Status-Em_Produ%C3%A7%C3%A3o-success?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python&logoColor=white)
-![Architecture](https://img.shields.io/badge/Architecture-Layered%20%7C%20Repository_Pattern-003B57?style=for-the-badge)
-![Frontend](https://img.shields.io/badge/Frontend-Vanilla_JS%20%7C%20CSS3-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Status](https://img.shields.io/badge/Dispon%C3%ADvel-22ff88?style=for-the-badge&labelColor=0a0720)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=for-the-badge&labelColor=0a0720)
 
 > **Aviso:** Este é um repositório vitrine. O código-fonte desta aplicação é mantido em ambiente privado por questões de propriedade intelectual e regras de negócio corporativas. Este documento descreve as decisões de engenharia, a arquitetura de software e os desafios técnicos resolvidos no desenvolvimento deste sistema.
 
@@ -19,6 +20,7 @@
 <tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_terminal.jpg" alt="Terminal do refeitório: o ticket sobe na tela e sai na impressora" width="100%"><br><sub>Terminal do refeitório: o ticket sobe na tela e sai na impressora</sub></td><td width="50%" valign="top"><img src="docs/telas/refeitorio_painel.jpg" alt="Painel com refeições por dia, horários de pico, custo por setor e quem mais usou" width="100%"><br><sub>Painel com refeições por dia, horários de pico, custo por setor e quem mais usou</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_liberacoes.jpg" alt="Liberações por refeição, dias da semana e período, com renovação em um clique" width="100%"><br><sub>Liberações por refeição, dias da semana e período, com renovação em um clique</sub></td><td width="50%" valign="top"><img src="docs/telas/refeitorio_fechamento.jpg" alt="Fechamento por departamento e centro de custo, pronto para imprimir ou salvar em PDF" width="100%"><br><sub>Fechamento por departamento e centro de custo, pronto para imprimir ou salvar em PDF</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_previsao.jpg" alt="Gasto do mês com previsão até o último dia e movimento por horário" width="100%"><br><sub>Gasto do mês com previsão até o último dia e movimento por horário</sub></td></tr>
+<tr><td colspan="2" valign="top"><img src="docs/telas/refeitorio_diagnostico.jpg" alt="Diagnóstico: erros com código, testes do servidor e a última cópia de segurança" width="100%"><br><sub>Diagnóstico: erros com código, testes do servidor e a última cópia de segurança</sub></td></tr>
 </table>
 
 ---
@@ -48,6 +50,7 @@ Refeitórios dentro de empresas perdem dinheiro e tempo com vales de papel e pla
 | 💰 **Fechamento** | Total por departamento, centro de custo e tipo de refeição, por mês ou quinzena, em PDF ou planilha |
 | 📊 **Painel** | Refeições por dia e tipo, movimento por horário para dimensionar a cozinha e custo por setor |
 | 👥 **Colaboradores** | Cadastro com matrícula, departamento e cargo, ou importação da planilha do RH de uma vez |
+| 🩺 **Diagnóstico** | Cada erro ganha um código e o administrador vê o que falhou, em qual tela e quantas vezes; testa o servidor na hora e copia tudo para o suporte |
 
 **Perfis:** colaborador (só usa o terminal), gestor (libera o próprio departamento), auditor (consulta tudo sem alterar) e administrador.
 **Segurança:** bloqueio após senhas erradas, senhas criptografadas e histórico de lançamentos. Licença acompanhada pela **[Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas)**.
@@ -56,19 +59,24 @@ Refeitórios dentro de empresas perdem dinheiro e tempo com vales de papel e pla
 
 ## 🛠️ Stack
 
-`Python` • `Flask` • `Flask-SQLAlchemy` • `Flask-Migrate (Alembic)` • `Flask-Login` • `MySQL` (ou SQLite para testar) • `itsdangerous` (terminal autorizado) • `ESC/POS` (agente de impressão) • `cryptography (Ed25519)` • `Chart.js` • `Gunicorn` (Linux) • `Waitress` (Windows) • `Pytest`
+`TypeScript` • `Node.js` • `NestJS` • `Prisma` • `PostgreSQL` • `Next.js 16` • `React 19` • `Tailwind CSS` • `shadcn/ui` • `ESC/POS` (agente de impressão em Python) • `Chart.js` • `Ed25519` • `Docker Compose` • `Vitest` • `Playwright` • `axe-core` • `GitHub Actions`
 
 ---
 
 ## ✅ Qualidade
 
-**181 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios, e os fluxos completos são testados do começo ao fim.
+**740 testes automatizados** (696 no servidor e 44 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (sem login, colaborador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
+
+Antes de cada versão eu ataco o próprio sistema: nas **129 tentativas** feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
 
 ### 🆕 Novidades (dezembro de 2026)
 
+- **Reescrito em TypeScript**, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
+- **Tela de Diagnóstico**, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
+- Teste de estresse com 195 mil refeições e 2.800 pessoas cadastradas, com 600 usando ao mesmo tempo, sem nenhum erro.
+- Banco desligado no meio do uso: o sistema avisa e volta sozinho em menos de um segundo.
+- Cópia de segurança diária com restauração testada, e tudo sobe com `docker compose up`.
 - Excluir colaborador agora é excluir de verdade: quem não tem refeições é apagado; quem tem some das listas, perde o acesso, libera a matrícula e aparece como "(excluído)" no fechamento.
-- Teste de carga com 640 pessoas e 120 mil refeições: o fechamento do mês caiu de 0,64 s para 0,06 s.
-- Alerta de tela lenta: se alguma tela demorar, o responsável é avisado antes de o cliente reclamar.
 
 ---
 
