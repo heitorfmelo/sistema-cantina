@@ -1,6 +1,6 @@
 <a href="https://heitorfmelo.github.io"><img src="./assets/banner.svg" alt="Nexora Refeitório" width="100%"></a>
 
-# 🍽️ Nexora Refeitório · Gestão de Refeitório Corporativo
+# Nexora Refeitório · Refeitório corporativo
 
 ![Status](https://img.shields.io/badge/Dispon%C3%ADvel-22ff88?style=for-the-badge&labelColor=0a0720)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge&labelColor=0a0720)
@@ -8,13 +8,13 @@
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white&style=for-the-badge&labelColor=0a0720)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=for-the-badge&labelColor=0a0720)
 
-> **Aviso:** Este é um repositório vitrine. O código-fonte desta aplicação é mantido em ambiente privado por questões de propriedade intelectual e regras de negócio corporativas. Este documento descreve as decisões de engenharia, a arquitetura de software e os desafios técnicos resolvidos no desenvolvimento deste sistema.
+> Repositório vitrine. O código-fonte é privado. Aqui estão as telas, o que o sistema faz e as decisões técnicas.
 
-> Não confundir com o **[GSI Refeições](https://github.com/heitorfmelo/gsi-refeicoes)**, que é o sistema de uma empresa de refeições para obras. O Nexora Refeitório é para o refeitório **dentro** da empresa.
+> Não confundir com o [GSI Refeições](https://github.com/heitorfmelo/gsi-refeicoes), que é o sistema de uma empresa de refeições para obras. O Nexora Refeitório é para o refeitório dentro da empresa.
 
 ---
 
-## 📸 Telas
+## Telas
 
 <table>
 <tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_terminal.jpg" alt="Terminal do refeitório: o ticket sobe na tela e sai na impressora" width="100%"><br><sub>Terminal do refeitório: o ticket sobe na tela e sai na impressora</sub></td><td width="50%" valign="top"><img src="docs/telas/refeitorio_painel.jpg" alt="Painel com refeições por dia, horários de pico, custo por setor e quem mais usou" width="100%"><br><sub>Painel com refeições por dia, horários de pico, custo por setor e quem mais usou</sub></td></tr>
@@ -25,54 +25,54 @@
 
 ---
 
-## 🏆 Case de sucesso · TV Atalaia
+## Case de sucesso · TV Atalaia
 
-O Nexora Refeitório nasceu dentro da **TV Atalaia** (Aracaju/SE), onde substituiu os **vales de papel** do refeitório: o colaborador se identifica no terminal pela matrícula, a refeição é liberada conforme as regras do RH e o consumo de cada setor sai pronto em relatório. A versão vendida hoje foi refeita sem nenhum dado da emissora e com a marca de cada cliente.
-
----
-
-## 🎯 O problema
-
-Refeitórios dentro de empresas perdem dinheiro e tempo com vales de papel e planilhas para controlar quem comeu, o quê e por conta de qual setor. O **Nexora Refeitório** funciona como o caixa do refeitório e, ao mesmo tempo, como o controle financeiro do RH: cada refeição é liberada, servida e cobrada do setor certo, com o fechamento pronto.
+O Nexora Refeitório nasceu dentro da TV Atalaia (Aracaju/SE), onde substituiu os vales de papel do refeitório: o colaborador se identifica no terminal pela matrícula, a refeição é liberada conforme as regras do RH e o consumo de cada setor sai pronto em relatório. A versão vendida hoje foi refeita sem nenhum dado da emissora e com a marca de cada cliente.
 
 ---
 
-## 🧩 O que o sistema faz
+## O problema
+
+Refeitórios dentro de empresas perdem dinheiro e tempo com vales de papel e planilhas para controlar quem comeu, o quê e por conta de qual setor. O Nexora Refeitório funciona como o caixa do refeitório e, ao mesmo tempo, como o controle financeiro do RH: cada refeição é liberada, servida e cobrada do setor certo, com o fechamento pronto.
+
+---
+
+## O que o sistema faz
 
 | Módulo | Na prática |
 |---|---|
-| 🖥️ **Terminal** | Colaborador se identifica por matrícula e senha ou crachá; o terminal só abre no computador ativado |
-| 🎫 **Ticket impresso** | Ticket na impressora térmica (ESC/POS), por um agente pequeno que funciona mesmo com o sistema na nuvem |
-| 🍳 **Refeições e preços** | Café, almoço, lanche, jantar ou ceia, cada um com horário; valor fixo ou por quilo, com o preço de cada dia guardado |
-| 🚫 **Regras automáticas** | Fora do horário, sem liberação, cadastro inativo ou refeição repetida: o terminal recusa e explica o motivo |
-| ✅ **Liberações** | Por refeição, dias da semana e período, para uma pessoa ou um grupo inteiro |
-| 📝 **Lançamento avulso** | Para visitantes e prestadores, marcado com o nome de quem lançou |
-| 💰 **Fechamento** | Total por departamento, centro de custo e tipo de refeição, por mês ou quinzena, em PDF ou planilha |
-| 📊 **Painel** | Refeições por dia e tipo, movimento por horário para dimensionar a cozinha e custo por setor |
-| 👥 **Colaboradores** | Cadastro com matrícula, departamento e cargo, ou importação da planilha do RH de uma vez |
-| 🩺 **Diagnóstico** | Cada erro ganha um código e o administrador vê o que falhou, em qual tela e quantas vezes; testa o servidor na hora e copia tudo para o suporte |
+| Terminal | Colaborador se identifica por matrícula e senha ou crachá; o terminal só abre no computador ativado |
+| Ticket impresso | Ticket na impressora térmica (ESC/POS), por um agente pequeno que funciona mesmo com o sistema na nuvem |
+| Refeições e preços | Café, almoço, lanche, jantar ou ceia, cada um com horário; valor fixo ou por quilo, com o preço de cada dia guardado |
+| Regras automáticas | Fora do horário, sem liberação, cadastro inativo ou refeição repetida: o terminal recusa e explica o motivo |
+| Liberações | Por refeição, dias da semana e período, para uma pessoa ou um grupo inteiro |
+| Lançamento avulso | Para visitantes e prestadores, marcado com o nome de quem lançou |
+| Fechamento | Total por departamento, centro de custo e tipo de refeição, por mês ou quinzena, em PDF ou planilha |
+| Painel | Refeições por dia e tipo, movimento por horário para dimensionar a cozinha e custo por setor |
+| Colaboradores | Cadastro com matrícula, departamento e cargo, ou importação da planilha do RH de uma vez |
+| Diagnóstico | Cada erro ganha um código e o administrador vê o que falhou, em qual tela e quantas vezes; testa o servidor na hora e copia tudo para o suporte |
 
-**Perfis:** colaborador (só usa o terminal), gestor (libera o próprio departamento), auditor (consulta tudo sem alterar) e administrador.
-**Segurança:** bloqueio após senhas erradas, senhas criptografadas e histórico de lançamentos. Licença acompanhada pela **[Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas)**.
+Perfis: colaborador (só usa o terminal), gestor (libera o próprio departamento), auditor (consulta tudo sem alterar) e administrador.
+Segurança: bloqueio após senhas erradas, senhas criptografadas e histórico de lançamentos. Licença acompanhada pela [Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas).
 
 ---
 
-## 🛠️ Stack
+## Stack
 
 `TypeScript` • `Node.js` • `NestJS` • `Prisma` • `PostgreSQL` • `Next.js 16` • `React 19` • `Tailwind CSS` • `shadcn/ui` • `ESC/POS` (agente de impressão em Python) • `Chart.js` • `Ed25519` • `Docker Compose` • `Vitest` • `Playwright` • `axe-core` • `GitHub Actions`
 
 ---
 
-## ✅ Qualidade
+## Qualidade
 
-**740 testes automatizados** (696 no servidor e 44 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (sem login, colaborador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
+740 testes automatizados (696 no servidor e 44 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (sem login, colaborador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
 
-Antes de cada versão eu ataco o próprio sistema: nas **129 tentativas** feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
+Antes de cada versão eu ataco o próprio sistema: nas 129 tentativas feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
 
-### 🆕 Novidades (dezembro de 2026)
+### Novidades (dezembro de 2026)
 
-- **Reescrito em TypeScript**, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
-- **Tela de Diagnóstico**, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
+- Reescrito em TypeScript, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
+- Tela de Diagnóstico, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
 - Teste de estresse com 195 mil refeições e 2.800 pessoas cadastradas, com 600 usando ao mesmo tempo, sem nenhum erro.
 - Banco desligado no meio do uso: o sistema avisa e volta sozinho em menos de um segundo.
 - Cópia de segurança diária com restauração testada, e tudo sobe com `docker compose up`.
@@ -82,7 +82,7 @@ Antes de cada versão eu ataco o próprio sistema: nas **129 tentativas** feitas
 
 <div align="center">
 
-### 💬 Quer o Nexora Refeitório na sua empresa?
+### Quer o Nexora Refeitório na sua empresa?
 
 Implantação com a cara da sua empresa e suporte direto comigo.
 
@@ -90,7 +90,7 @@ Implantação com a cara da sua empresa e suporte direto comigo.
 <a href="https://heitorfmelo.github.io"><img src="https://raw.githubusercontent.com/heitorfmelo/heitorfmelo/main/assets/btn/portfolio.svg" alt="Portfólio 3D" height="56"></a>
 <a href="https://github.com/heitorfmelo"><img src="https://raw.githubusercontent.com/heitorfmelo/heitorfmelo/main/assets/btn/github.svg" alt="Todos os produtos" height="56"></a>
 
-**[💬 Chamar no WhatsApp](https://wa.me/5579998500905?text=Ol%C3%A1%2C%20Heitor!%20Vim%20pelo%20GitHub%20(vitrine%20do%20Nexora%20Refeit%C3%B3rio)%20e%20quero%20saber%20mais%20sobre%20o%20Nexora%20Refeit%C3%B3rio.) · [🌐 Abrir o portfólio 3D](https://heitorfmelo.github.io) · [🧊 Ver todos os produtos](https://github.com/heitorfmelo)**
+[Chamar no WhatsApp](https://wa.me/5579998500905?text=Ol%C3%A1%2C%20Heitor!%20Vim%20pelo%20GitHub%20(vitrine%20do%20Nexora%20Refeit%C3%B3rio)%20e%20quero%20saber%20mais%20sobre%20o%20Nexora%20Refeit%C3%B3rio.) · [Abrir o portfólio 3D](https://heitorfmelo.github.io) · [Ver todos os produtos](https://github.com/heitorfmelo)
 
 <sub>© Nexora Team · Heitor Freitas Melo · Todos os direitos reservados. Repositório vitrine: o código-fonte não é público.</sub>
 
