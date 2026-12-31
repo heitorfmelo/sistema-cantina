@@ -20,6 +20,7 @@
 <tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_terminal.jpg" alt="Terminal do refeitório: o ticket sobe na tela e sai na impressora" width="100%"><br><sub>Terminal do refeitório: o ticket sobe na tela e sai na impressora</sub></td><td width="50%" valign="top"><img src="docs/telas/refeitorio_painel.jpg" alt="Painel com refeições por dia, horários de pico, custo por setor e quem mais usou" width="100%"><br><sub>Painel com refeições por dia, horários de pico, custo por setor e quem mais usou</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_liberacoes.jpg" alt="Liberações por refeição, dias da semana e período, com renovação em um clique" width="100%"><br><sub>Liberações por refeição, dias da semana e período, com renovação em um clique</sub></td><td width="50%" valign="top"><img src="docs/telas/refeitorio_fechamento.jpg" alt="Fechamento por departamento e centro de custo, pronto para imprimir ou salvar em PDF" width="100%"><br><sub>Fechamento por departamento e centro de custo, pronto para imprimir ou salvar em PDF</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_previsao.jpg" alt="Gasto do mês com previsão até o último dia e movimento por horário" width="100%"><br><sub>Gasto do mês com previsão até o último dia e movimento por horário</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/refeitorio_presenca.jpg" alt="Quem vem na próxima refeição: a resposta dada no terminal vira o número de pratos para preparar" width="100%"><br><sub>Quem vem na próxima refeição: a resposta dada no terminal vira o número de pratos para preparar</sub></td><td width="50%" valign="top"><img src="docs/telas/refeitorio_sobras.jpg" alt="Sobras em quilo e em reais: quanto ficou na cozinha e quanto voltou no prato" width="100%"><br><sub>Sobras em quilo e em reais: quanto ficou na cozinha e quanto voltou no prato</sub></td></tr>
 <tr><td colspan="2" valign="top"><img src="docs/telas/refeitorio_diagnostico.jpg" alt="Diagnóstico: erros com código, testes do servidor e a última cópia de segurança" width="100%"><br><sub>Diagnóstico: erros com código, testes do servidor e a última cópia de segurança</sub></td></tr>
 </table>
 
@@ -52,6 +53,10 @@ Refeitórios dentro de empresas perdem dinheiro e tempo com vales de papel e pla
 | Fechamento | Total por departamento, centro de custo e tipo de refeição, por mês ou quinzena, em PDF ou planilha |
 | Painel | Refeições por dia e tipo, movimento por horário para dimensionar a cozinha e custo por setor |
 | Colaboradores | Cadastro com matrícula, departamento e cargo, ou importação da planilha do RH de uma vez |
+| Cardápio da semana | O prato do dia aparece no terminal, com os alergênicos, e a pessoa diz se gostou sem o nome dela ficar registrado |
+| Quem vem amanhã | O terminal pergunta se a pessoa vem na próxima refeição e a cozinha vê quantos pratos preparar |
+| Sobras em reais | O que ficou na cozinha e o que voltou no prato, em quilo e em dinheiro |
+| Terminal sem internet | Continua anotando as refeições se a rede cair e envia tudo quando ela volta; o servidor confere cada uma |
 | Diagnóstico | Cada erro ganha um código e o administrador vê o que falhou, em qual tela e quantas vezes; testa o servidor na hora e copia tudo para o suporte |
 
 Perfis: colaborador (só usa o terminal), gestor (libera o próprio departamento), auditor (consulta tudo sem alterar) e administrador.
@@ -67,12 +72,14 @@ Segurança: bloqueio após senhas erradas, senhas criptografadas e histórico de
 
 ## Qualidade
 
-740 testes automatizados (696 no servidor e 44 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (sem login, colaborador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
+1.036 testes automatizados, no servidor e no navegador (computador e celular), rodados em 31/12/2026. Cada tela é aberta com cada perfil (sem login, colaborador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
 
-Antes de cada versão eu ataco o próprio sistema: nas 129 tentativas feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
+Antes de cada versão eu ataco o próprio sistema: nas 355 tentativas feitas contra os seis sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
 
 ### Novidades (dezembro de 2026)
 
+- Cardápio da semana com alergênicos, opinião sobre a comida, previsão de quem vem e controle de sobras.
+- Terminal que continua funcionando sem internet e entrada em duas etapas para quem quiser ligar.
 - Reescrito em TypeScript, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
 - Tela de Diagnóstico, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
 - Teste de estresse com 195 mil refeições e 2.800 pessoas cadastradas, com 600 usando ao mesmo tempo, sem nenhum erro.
