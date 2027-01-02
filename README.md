@@ -70,6 +70,23 @@ Segurança: bloqueio após senhas erradas, senhas criptografadas e histórico de
 
 ---
 
+## O comercial
+
+<table>
+<tr>
+<td width="34%" valign="top"><a href="https://www.instagram.com/_nexorateam/"><img src="docs/telas/comercial.jpg" alt="Capa do comercial do Nexora Refeitório" width="100%"></a></td>
+<td valign="middle">
+
+Meio-dia, fila na porta e vale de papel. O comercial se passa dentro do refeitório e mostra o sistema em uso: a matrícula no terminal, o ticket na hora, a refeição repetida que é barrada e a sobra em quilo e em reais.
+
+Fiz o vídeo do roteiro ao som: cenário, luz e câmera em 3D no Blender, e a tela é a do sistema funcionando, com dados fictícios.
+
+[Assistir no Instagram @_nexorateam](https://www.instagram.com/_nexorateam/)
+
+</td>
+</tr>
+</table>
+
 ## Qualidade
 
 1.036 testes automatizados, no servidor e no navegador (computador e celular), rodados em 31/12/2026. Cada tela é aberta com cada perfil (sem login, colaborador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
